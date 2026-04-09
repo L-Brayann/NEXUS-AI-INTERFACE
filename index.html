@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus AI Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell theme-cyan" id="app">
+      <div class="backdrop-grid"></div>
+      <div class="ambient-glow ambient-glow-left"></div>
+      <div class="ambient-glow ambient-glow-right"></div>
+
+      <section class="launch-screen" id="launch-screen">
+        <div class="launch-panel panel">
+          <p class="eyebrow">NEXUS AI INTERFACE</p>
+          <h1>Entre no sistema</h1>
+          <p class="launch-copy">
+            Uma interface imersiva para comandos inteligentes, com visual futurista e resposta dinâmica.
+          </p>
+          <div class="launch-status">
+            <span>HUD cinematográfico</span>
+            <span>Comandos contextuais</span>
+            <span>Pronto para IA real</span>
+          </div>
+          <button class="launch-button" id="launch-button" type="button">Iniciar interface</button>
+          <div class="launch-scanline"></div>
+        </div>
+      </section>
+
+      <header class="topbar panel">
+        <div>
+          <p class="eyebrow">NEXUS OS // INTERFACE</p>
+          <h1>Nexus AI Interface</h1>
+          <p class="topbar-subtitle" id="topbar-subtitle">Console imersivo para produtos AI-first</p>
+        </div>
+        <div class="topbar-meta">
+          <div class="topbar-readout panel-lite">
+            <span class="eyebrow">Horario local</span>
+            <strong id="clock-readout">--:--:--</strong>
+          </div>
+          <div class="topbar-actions">
+            <button class="theme-button active" data-theme="cyan">Ciano</button>
+            <button class="theme-button" data-theme="violet">Violeta</button>
+            <button class="theme-button" data-theme="emerald">Esmeralda</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="terminal-frame panel">
+          <div class="terminal-header">
+            <div>
+              <p class="eyebrow">OPERADOR CONECTADO</p>
+              <h2>Console Neural</h2>
+              <p class="terminal-subtitle">Interprete comandos, perguntas curtas e ações simuladas em tempo real.</p>
+            </div>
+            <div class="terminal-overview">
+              <div class="terminal-status">
+                <span class="status-dot"></span>
+                <span>Sessão segura</span>
+              </div>
+              <div class="mode-chip" id="mode-chip">Modo assistente</div>
+            </div>
+          </div>
+
+          <div class="terminal-body" id="terminal-output" aria-live="polite"></div>
+
+          <form class="terminal-input-bar" id="command-form">
+            <label class="sr-only" for="command-input">Digite um comando</label>
+            <span class="prompt-sigil">NEXUS ></span>
+            <input
+              id="command-input"
+              name="command"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Digite um comando. Ex: ajuda, status, clima, abrir google"
+            />
+            <button type="submit">Executar</button>
+          </form>
+
+          <div class="terminal-footer">
+            <span>Comandos rápidos para demonstração e navegação interativa.</span>
+          </div>
+
+          <div class="command-chip-row" id="command-chip-row">
+            <button class="command-chip" type="button" data-command="ajuda">ajuda</button>
+            <button class="command-chip" type="button" data-command="status">status</button>
+            <button class="command-chip" type="button" data-command="quem e voce">quem e voce</button>
+            <button class="command-chip" type="button" data-command="diagnostico">diagnostico</button>
+            <button class="command-chip" type="button" data-command="motivacao">motivacao</button>
+            <button class="command-chip" type="button" data-command="tema violeta">tema violeta</button>
+          </div>
+        </section>
+
+        <aside class="insights-panel">
+          <section class="panel widget compact-widget">
+            <div class="widget-header">
+              <span class="widget-title">Resumo</span>
+            </div>
+            <div class="summary-stack">
+              <div class="summary-item">
+                <span class="summary-label">Sessão</span>
+                <strong>Operador online</strong>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">CPU</span>
+                <strong id="cpu-inline">--%</strong>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Clima</span>
+                <strong id="weather-inline">--</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel widget compact-widget">
+            <div class="widget-header">
+              <span class="widget-title">Notas do Sistema</span>
+            </div>
+            <div class="notification-list minimal-list" id="notification-list"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
